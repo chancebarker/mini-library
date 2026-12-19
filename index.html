@@ -41,14 +41,6 @@
     <div class="bookcase" id="shelf" aria-label="Books on this shelf"></div>
     <p class="muted small">Click a book to edit it. Your photos and books are saved in this browser only and never uploaded.</p>
     <div id="pastShelves"></div>
-    <details class="backup">
-      <summary>Back up or move your library</summary>
-      <p class="muted small">Your library lives in this browser. Save a backup file to keep it safe or move it to another device.</p>
-      <div class="row">
-        <button class="btn" id="exportLib">Save backup file</button>
-        <label class="btn">Open backup file<input type="file" id="importLib" accept=".json,application/json" hidden></label>
-      </div>
-    </details>
   </section>
 
   <section class="wrap" id="how">
@@ -58,6 +50,13 @@
       <li><h3>Add it to your shelf</h3><p>Drag the four dots onto the cover's corners to straighten it. Type the title and author, and the spine is made for you.</p></li>
       <li><h3>Fill the shelf</h3><p>Twelve books fill one sheet of paper. When your shelf is full, print the sheet at 100% scale.</p></li>
       <li><h3>Build the books</h3><p>Print the mini book blanks, cut out each cover, fold it at the spine marks, and glue it on.</p></li>
+      <li class="wide">
+        <div class="step-text"><h3>Back up your library</h3><p>Your books live in this browser. Save a backup file now and then to keep them safe, or to move your library to another device.</p></div>
+        <div class="row step-actions">
+          <button class="btn" id="exportLib">Save backup file</button>
+          <label class="btn">Open backup file<input type="file" id="importLib" accept=".json,application/json" hidden></label>
+        </div>
+      </li>
     </ol>
   </section>
 

@@ -76,8 +76,6 @@ section { padding: 40px 0; }
 .past h3 { margin-top: 28px; }
 .past .shelf-row { min-height: 120px; }
 .past .spine-slot { width: 28px; height: 108px; }
-.backup { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 14px; }
-.backup summary { cursor: pointer; font-weight: 600; }
 
 /* Steps and cards */
 .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; counter-reset: step; }
@@ -85,6 +83,13 @@ section { padding: 40px 0; }
 .steps li::before { content: counter(step); display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
   background: var(--wood); color: #fff; font-weight: 700; margin-bottom: 10px; }
 .steps p { margin: 0; color: #4a3d33; }
+.steps li { display: flex; flex-direction: column; }
+.steps li::before { align-self: flex-start; }
+.step-actions { margin-top: 14px; }
+.steps li.wide { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.steps li.wide::before { margin-bottom: 0; flex: 0 0 auto; }
+.steps li.wide .step-text { flex: 1 1 320px; }
+.steps li.wide .step-actions { margin-top: 0; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
 .card { background: #fffaf2; border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
 .card img { width: 100%; height: 260px; object-fit: contain; background: #fff; border-radius: 8px; border: 1px solid var(--line); }
