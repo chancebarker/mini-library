@@ -13,6 +13,9 @@ them onto 3D printed mini books, and shelve them in your own mini library.
 | `style.css` | Styles |
 | `files/mini-book-blank.stl` | 3D printable book blank (10.8 × 27.7 × 42.8 mm) |
 | `files/mini-book-blank.scad` | The same blank as editable OpenSCAD |
+| `files/mini-library-bookcase.stl` | Arched bookcase for 12 books plus one in the nook (76.8 × 166.6 × 32.6 mm) |
+| `files/mini-library-bookcase.scad` | The bookcase as editable OpenSCAD (change `shelves` or `per_shelf`) |
+| `tools/bookcase.py` | Generates the bookcase STL with plain Python: `python3 tools/bookcase.py files/mini-library-bookcase.stl` |
 
 It's a static site with no server, build step or database. Photos and books are
 stored in the visitor's own browser (IndexedDB) and never uploaded. Visitors can
@@ -44,6 +47,6 @@ Netlify and Cloudflare Pages also work: drag this folder onto their "deploy" pag
 
 ## Credits
 
-The bookcase that holds the books is the *Mini Books – The Tiny Library* model on
-MakerWorld; the site links to it rather than hosting it. Cover art belongs to its
+The cover size matches the *Mini Books – The Tiny Library* collection on MakerWorld,
+which started this project. The book blank and arched bookcase here are original designs. Cover art belongs to its
 publishers and artists; the site is for printing covers for your own shelf.
