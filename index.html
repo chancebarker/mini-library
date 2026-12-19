@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Library: a tiny shelf for every book you finish</title>
+<meta name="description" content="Snap a photo of each book you finish. After twelve, print the covers, wrap them around 3D printed mini books, and shelve them in your own mini library.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='5' y='4' width='7' height='24' rx='1' fill='%23a8582b'/><rect x='13' y='7' width='6' height='21' rx='1' fill='%23476c4e'/><rect x='20' y='5' width='7' height='23' rx='1' fill='%23c9a14a'/></svg>">
+<link rel="stylesheet" href="style.css">
+<style id="page-style"></style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Mini Library</p>
+    <h1>Every book you finish gets a spot on a tiny shelf.</h1>
+    <p class="lede">Remember all the books you read or listened to. Snap a picture of each book when you finish it. Once you've finished twelve, print the covers, glue them onto 3D printed mini books, and shelve them in your own mini library.</p>
+    <div class="hero-actions">
+      <button class="btn primary" id="heroAdd">Add a finished book</button>
+      <a class="btn" href="#how">How it works</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap" id="shelf-section">
+    <div class="section-head">
+      <h2>Your shelf <span class="count" id="shelfCount">0 of 12</span></h2>
+      <div class="section-actions">
+        <button class="btn primary" id="addBook">Add a book</button>
+        <label class="paper-pick">Paper
+          <select id="paper"><option value="letter">Letter</option><option value="a4">A4</option></select>
+        </label>
+        <button class="btn" id="printShelf" disabled>Print this shelf</button>
+      </div>
+    </div>
+    <div class="banner" id="fullBanner" hidden>
+      <strong>Your shelf is full!</strong> Print the sheet, glue the covers on, and start the next shelf.
+    </div>
+    <div class="bookcase" id="shelf" aria-label="Books on this shelf"></div>
+    <p class="muted small">Click a book to edit it. Your photos and books are saved in this browser only and never uploaded.</p>
+    <div id="pastShelves"></div>
+    <details class="backup">
+      <summary>Back up or move your library</summary>
+      <p class="muted small">Your library lives in this browser. Save a backup file to keep it safe or move it to another device.</p>
+      <div class="row">
+        <button class="btn" id="exportLib">Save backup file</button>
+        <label class="btn">Open backup file<input type="file" id="importLib" accept=".json,application/json" hidden></label>
+      </div>
+    </details>
+  </section>
+
+  <section class="wrap" id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Finish a book</h3><p>Take a photo of the front cover (and the back and spine, if you like). A library copy, a paperback, a screenshot of an audiobook cover: anything works.</p></li>
+      <li><h3>Add it to your shelf</h3><p>Drag the four dots onto the cover's corners to straighten it. Type the title and author, and the spine is made for you.</p></li>
+      <li><h3>Fill the shelf</h3><p>Twelve books fill one sheet of paper. When your shelf is full, print the sheet at 100% scale.</p></li>
+      <li><h3>Build the books</h3><p>Print the mini book blanks, cut out each cover, fold it at the spine marks, and glue it on.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="downloads">
+    <h2>3D print files</h2>
+    <div class="cards">
+      <article class="card">
+        <img src="files/mini-book-blank-preview.png" alt="Rendered mini book blank with page lines on the top and fore-edge" loading="lazy">
+        <h3>Mini book blank</h3>
+        <p>Sized to match the printed covers: 10.8 × 27.7 × 42.8 mm. Print it flat on its back cover with no supports. White or cream filament makes the page edges look like paper.</p>
+        <div class="row">
+          <a class="btn primary" href="files/mini-book-blank.stl" download>Download STL</a>
+          <a class="btn" href="files/mini-book-blank.scad" download>Editable OpenSCAD</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-art" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <h3>A bookcase to shelve them</h3>
+        <p>The mini books fit the bookcase from the <em>Mini Books – The Tiny Library</em> collection on MakerWorld. Scale it up slightly so each shelf opening is at least 44 mm tall.</p>
+        <div class="row">
+          <a class="btn" href="https://makerworld.com/en/models/2867937-mini-books-the-tiny-library" target="_blank" rel="noopener">View on MakerWorld</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="tips">
+    <h2>Printing tips</h2>
+    <ul class="tips">
+      <li>In the print dialog, set scale to <strong>100% / Actual size</strong> and margins to <strong>None</strong>. Turn off "Fit to page."</li>
+      <li>Measure one printed cover: the whole strip should be 67 mm wide and 43 mm tall.</li>
+      <li>Cut on the corner marks. The small ticks above and below each cover mark the spine folds.</li>
+      <li>Crease the folds over a ruler edge before gluing. A glue stick gives you time to line things up.</li>
+      <li>Matte photo paper or plain 24 lb paper looks the most like a real book.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap muted small">
+  <p>Made for readers who like to hold on to their books. Cover art belongs to its publishers and artists; print covers for your own shelf.</p>
+</footer>
+
+<!-- Book editor -->
+<dialog id="editor">
+  <form method="dialog" class="editor-inner" id="editorForm">
+    <div class="editor-head">
+      <h2 id="editorTitle">Add a finished book</h2>
+      <button class="icon-btn" value="cancel" aria-label="Close">×</button>
+    </div>
+
+    <div class="editor-grid">
+      <div class="editor-col">
+        <fieldset class="step">
+          <legend>1. Front cover</legend>
+          <div class="straightener" id="frontSt">
+            <label class="drop">
+              <input type="file" accept="image/*" hidden>
+              <span>Choose or drop a photo of the front cover</span>
+            </label>
+          </div>
+          <p class="muted small st-help" hidden>Drag the four dots onto the cover's corners. <button type="button" class="linkish" data-rotate>Rotate photo</button> · <button type="button" class="linkish" data-replace>Use another photo</button></p>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend>2. Spine</legend>
+          <div class="fields">
+            <label>Title <input type="text" id="fTitle" required maxlength="80" placeholder="The Hobbit"></label>
+            <label>Author <input type="text" id="fAuthor" maxlength="60" placeholder="J.R.R. Tolkien"></label>
+            <label>Finished on <input type="date" id="fDate"></label>
+            <label>Lettering
+              <select id="fFont">
+                <option value="serif">Classic serif</option>
+                <option value="sans">Clean sans</option>
+                <option value="condensed">Tall condensed</option>
+                <option value="mono">Typewriter</option>
+              </select>
+            </label>
+            <label class="color">Spine color <input type="color" id="fSpineBg" value="#5b3a29"></label>
+            <label class="color">Letter color <input type="color" id="fSpineFg" value="#f4ead5"></label>
+            <label class="check"><input type="checkbox" id="fBands" checked> Gold bands</label>
+          </div>
+          <p class="muted small">The spine color is picked from the cover. <button type="button" class="linkish" id="repickColor">Pick again</button> · <button type="button" class="linkish" id="useSpinePhoto">Use a photo of the spine instead</button></p>
+          <div class="straightener" id="spineSt" hidden>
+            <label class="drop small-drop">
+              <input type="file" accept="image/*" hidden>
+              <span>Choose a photo of the spine</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend>3. Back cover</legend>
+          <div class="seg" role="radiogroup">
+            <label><input type="radio" name="backMode" value="blur" checked> Soft blur of the front</label>
+            <label><input type="radio" name="backMode" value="color"> Spine color</label>
+            <label><input type="radio" name="backMode" value="photo"> Photo</label>
+          </div>
+          <label class="check"><input type="checkbox" id="fBackNote" checked> Print "Finished" date on the back</label>
+          <div class="straightener" id="backSt" hidden>
+            <label class="drop small-drop">
+              <input type="file" accept="image/*" hidden>
+              <span>Choose a photo of the back cover</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="editor-col preview-col">
+        <h3>Preview</h3>
+        <canvas id="wrapPreview" width="791" height="508" aria-label="Preview of the printed cover: back, spine, front"></canvas>
+        <p class="muted small center">back · spine · front (dotted lines are the folds)</p>
+        <p class="error" id="editorError" hidden></p>
+        <div class="editor-actions">
+          <button class="btn danger" type="button" id="deleteBook" hidden>Remove</button>
+          <span class="spacer"></span>
+          <button class="btn" value="cancel">Cancel</button>
+          <button class="btn primary" type="button" id="saveBook">Put it on the shelf</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<div id="printSheet" aria-hidden="true"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
