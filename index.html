@@ -128,7 +128,6 @@
           <div class="fields">
             <label>Title <input type="text" id="fTitle" maxlength="80" placeholder="The Hobbit"></label>
             <label>Author <input type="text" id="fAuthor" maxlength="60" placeholder="J.R.R. Tolkien"></label>
-            <label>Finished on <input type="date" id="fDate"></label>
             <label>Lettering
               <select id="fFont">
                 <option value="serif">Classic serif</option>
@@ -161,7 +160,10 @@
             <label><input type="radio" name="backMode" value="color"> Spine color</label>
             <label><input type="radio" name="backMode" value="photo"> Photo</label>
           </div>
-          <label class="check"><input type="checkbox" id="fBackNote" checked> Print "Finished" date on the back</label>
+          <div class="date-row">
+            <label class="date-field">Finished on <input type="date" id="fDate"></label>
+            <label class="check"><input type="checkbox" id="fBackNote" checked> Print it on the back</label>
+          </div>
           <div id="backBox" hidden>
             <div class="straightener" id="backSt">
               <div class="reuse"><button type="button" class="btn" data-reuse>Use the front cover photo</button> <span class="muted small">if the back shows in it</span></div>
