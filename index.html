@@ -105,7 +105,7 @@
   <form method="dialog" class="editor-inner" id="editorForm">
     <div class="editor-head">
       <h2 id="editorTitle">Add a finished book</h2>
-      <button class="icon-btn" value="cancel" aria-label="Close">×</button>
+      <button class="icon-btn" type="button" data-close aria-label="Close">×</button>
     </div>
 
     <div class="editor-grid">
@@ -124,7 +124,7 @@
         <fieldset class="step">
           <legend>2. Spine</legend>
           <div class="fields">
-            <label>Title <input type="text" id="fTitle" required maxlength="80" placeholder="The Hobbit"></label>
+            <label>Title <input type="text" id="fTitle" maxlength="80" placeholder="The Hobbit"></label>
             <label>Author <input type="text" id="fAuthor" maxlength="60" placeholder="J.R.R. Tolkien"></label>
             <label>Finished on <input type="date" id="fDate"></label>
             <label>Lettering
@@ -140,11 +140,15 @@
             <label class="check"><input type="checkbox" id="fBands" checked> Gold bands</label>
           </div>
           <p class="muted small">The spine color is picked from the cover. <button type="button" class="linkish" id="repickColor">Pick again</button> · <button type="button" class="linkish" id="useSpinePhoto">Use a photo of the spine instead</button></p>
-          <div class="straightener" id="spineSt" hidden>
-            <label class="drop small-drop">
-              <input type="file" accept="image/*" hidden>
-              <span>Choose a photo of the spine</span>
-            </label>
+          <div id="spineBox" hidden>
+            <div class="straightener" id="spineSt">
+              <div class="reuse"><button type="button" class="btn" data-reuse>Use the front cover photo</button> <span class="muted small">if the spine shows in it</span></div>
+              <label class="drop small-drop">
+                <input type="file" accept="image/*" hidden>
+                <span>Or choose a photo of the spine</span>
+              </label>
+            </div>
+            <p class="muted small st-help" hidden>Drag the four dots onto the spine's corners. <button type="button" class="linkish" data-rotate>Rotate photo</button> · <button type="button" class="linkish" data-replace>Use another photo</button></p>
           </div>
         </fieldset>
 
@@ -156,11 +160,15 @@
             <label><input type="radio" name="backMode" value="photo"> Photo</label>
           </div>
           <label class="check"><input type="checkbox" id="fBackNote" checked> Print "Finished" date on the back</label>
-          <div class="straightener" id="backSt" hidden>
-            <label class="drop small-drop">
-              <input type="file" accept="image/*" hidden>
-              <span>Choose a photo of the back cover</span>
-            </label>
+          <div id="backBox" hidden>
+            <div class="straightener" id="backSt">
+              <div class="reuse"><button type="button" class="btn" data-reuse>Use the front cover photo</button> <span class="muted small">if the back shows in it</span></div>
+              <label class="drop small-drop">
+                <input type="file" accept="image/*" hidden>
+                <span>Or choose a photo of the back cover</span>
+              </label>
+            </div>
+            <p class="muted small st-help" hidden>Drag the four dots onto the back cover's corners. <button type="button" class="linkish" data-rotate>Rotate photo</button> · <button type="button" class="linkish" data-replace>Use another photo</button></p>
           </div>
         </fieldset>
       </div>
@@ -173,7 +181,7 @@
         <div class="editor-actions">
           <button class="btn danger" type="button" id="deleteBook" hidden>Remove</button>
           <span class="spacer"></span>
-          <button class="btn" value="cancel">Cancel</button>
+          <button class="btn" type="button" data-close>Cancel</button>
           <button class="btn primary" type="button" id="saveBook">Put it on the shelf</button>
         </div>
       </div>

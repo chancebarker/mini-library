@@ -175,6 +175,7 @@ class Straightener {
     this.drop = $(".drop", root);
     this.input = $("input[type=file]", root);
     this.help = root.nextElementSibling && root.nextElementSibling.classList.contains("st-help") ? root.nextElementSibling : null;
+    this.reuseBox = $(".reuse", root);
     this.src = null;
     this.data = null;
     this.quad = null;
@@ -215,6 +216,7 @@ class Straightener {
     this.view.width = Math.round(c.width * k);
     this.view.height = Math.round(c.height * k);
     this.drop.hidden = true;
+    if (this.reuseBox) this.reuseBox.hidden = true;
     this.stage.hidden = false;
     if (this.help) this.help.hidden = false;
     this.draw();
@@ -224,6 +226,7 @@ class Straightener {
   clear() {
     this.src = this.data = this.quad = null;
     this.drop.hidden = false;
+    if (this.reuseBox) this.reuseBox.hidden = false;
     if (this.stage) this.stage.hidden = true;
     if (this.help) this.help.hidden = true;
   }
@@ -313,6 +316,15 @@ class Straightener {
   output(w, h) {
     return this.src ? warp(this.src, this.data, this.quad, w, h) : null;
   }
+}
+
+// Guess where the spine or back sits in the same photo: next to the front cover's left edge.
+// from/to are measured in cover widths to the left of the front's left edge.
+function besideFront(q, from, to, w, h) {
+  const [tl, tr, br, bl] = q;
+  const top = [tr[0] - tl[0], tr[1] - tl[1]], bot = [br[0] - bl[0], br[1] - bl[1]];
+  const at = (p, v, k) => [Math.max(0, Math.min(w, p[0] - v[0] * k)), Math.max(0, Math.min(h, p[1] - v[1] * k))];
+  return [at(tl, top, to), at(tl, top, from), at(bl, bot, from), at(bl, bot, to)];
 }
 
 // ---------- Drawing the spine, back and full wrap ----------
@@ -550,7 +562,7 @@ function autoColor() {
 
 function setSpinePhotoMode(on) {
   spinePhotoMode = on;
-  $("#spineSt").hidden = !on;
+  $("#spineBox").hidden = !on;
   $("#useSpinePhoto").textContent = on ? "Make the spine from the title instead" : "Use a photo of the spine instead";
   ["font", "bg", "fg", "bands"].forEach((k) => (f[k].disabled = on));
   schedulePreview();
@@ -608,7 +620,7 @@ async function openEditor(book = null) {
   f.note.checked = book ? book.backNote : true;
   const mode = book ? book.backMode : "blur";
   dlg.querySelector(`input[name=backMode][value=${mode}]`).checked = true;
-  $("#backSt").hidden = mode !== "photo";
+  $("#backBox").hidden = mode !== "photo";
   setSpinePhotoMode(book ? !!book.spineStyle.photo : false);
   dlg.showModal();
   if (book) {
@@ -622,7 +634,7 @@ async function openEditor(book = null) {
 async function saveBook() {
   const err = (m) => { const e = $("#editorError"); e.textContent = m; e.hidden = false; };
   if (!frontSt.ready) return err("Add a photo of the front cover first.");
-  if (!f.title.value.trim()) { f.title.focus(); return err("Type the book's title for the spine."); }
+  if (!spinePhotoMode && !f.title.value.trim()) { f.title.focus(); return err("Type the book's title for the spine, or use a photo of the spine."); }
   if (spinePhotoMode && !spineSt.ready) return err("Add a photo of the spine, or switch back to a made spine.");
   if (backMode() === "photo" && !backSt.ready) return err("Add a photo of the back cover, or pick another back.");
   const btn = $("#saveBook");
@@ -634,7 +646,7 @@ async function saveBook() {
     const back = renderBack(backOpts(), front, backMode() === "photo" ? backSt.output(SIZE.cover, SIZE.height) : null, 1);
     const rec = {
       id: editing ? editing.id : (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()),
-      title: f.title.value.trim(),
+      title: f.title.value.trim() || "Untitled",
       author: f.author.value.trim(),
       finished: f.date.value,
       shelf: editing ? editing.shelf : settings.shelf,
@@ -739,6 +751,16 @@ async function importLibrary(file) {
 }
 
 // ---------- Wire up ----------
+// The editor is a form only for layout: never let Enter or a button submit (and close) it.
+$("#editorForm").addEventListener("submit", (e) => e.preventDefault());
+dlg.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => dlg.close()));
+[[spineSt, MM.spine / MM.cover, 0], [backSt, (MM.spine + MM.cover) / MM.cover, MM.spine / MM.cover]].forEach(([st, to, from]) => {
+  st.reuseBox.querySelector("[data-reuse]").addEventListener("click", () => {
+    if (!frontSt.ready) { alert("Add the front cover photo first."); return; }
+    const src = frontSt.src;
+    st.setSource(src, besideFront(frontSt.quad, from, to, src.width, src.height));
+  });
+});
 $("#heroAdd").addEventListener("click", () => openEditor());
 $("#addBook").addEventListener("click", () => openEditor());
 $("#saveBook").addEventListener("click", saveBook);
@@ -757,7 +779,7 @@ $("#useSpinePhoto").addEventListener("click", () => setSpinePhotoMode(!spinePhot
 f.bg.addEventListener("input", () => { f.fg.value = contrastText(f.bg.value); });
 dlg.addEventListener("input", () => schedulePreview());
 dlg.addEventListener("change", (e) => {
-  if (e.target.name === "backMode") $("#backSt").hidden = backMode() !== "photo";
+  if (e.target.name === "backMode") $("#backBox").hidden = backMode() !== "photo";
   schedulePreview();
 });
 $("#exportLib").addEventListener("click", exportLibrary);

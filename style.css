@@ -125,6 +125,7 @@ label.check { display: flex; flex-direction: row; align-items: center; gap: 8px;
 .drop { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 160px; border: 2px dashed var(--line);
   border-radius: 10px; color: var(--muted); cursor: pointer; padding: 16px; background: #fff; transition: border-color .15s, background .15s; }
 .drop.small-drop { min-height: 90px; margin-top: 10px; }
+.reuse { margin-top: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .drop:hover, .drop.over { border-color: var(--wood-light); background: #fff7ee; color: var(--ink); }
 .st-stage { position: relative; touch-action: none; user-select: none; -webkit-user-select: none; }
 .st-stage canvas { max-width: 100%; max-height: 62vh; width: auto; height: auto; margin: 0 auto; display: block; border-radius: 8px; background: #222; cursor: crosshair; }
