@@ -47,7 +47,8 @@ a { color: var(--accent); }
 .linkish { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
 .icon-btn { font-size: 1.6rem; line-height: 1; background: none; border: 0; cursor: pointer; color: var(--muted); padding: 4px 8px; }
 
-section { padding: 40px 0; }
+section.wrap { padding-top: 48px; padding-bottom: 48px; }
+section.wrap + section.wrap { padding-top: 8px; }
 .section-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
 .section-head h2 { margin: 0; }
 .section-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
