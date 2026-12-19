@@ -37,7 +37,8 @@ Then open http://localhost:8000.
 2. Upload the contents of this folder to it (or `git push` it).
 3. In the repository, open **Settings → Pages**.
 4. Under **Build and deployment**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save.
-5. After a minute the site is live at `https://<your-username>.github.io/mini-library/`.
+5. After a minute the site is live. This one uses the custom domain in `CNAME`:
+   https://library.treebark.dev (DNS: a CNAME record for `library` pointing to `chancebarker.github.io`).
 
 Netlify and Cloudflare Pages also work: drag this folder onto their "deploy" page.
 
